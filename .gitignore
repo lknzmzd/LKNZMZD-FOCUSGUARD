@@ -3,9 +3,11 @@ dist/
 *.zip
 test-results/
 .DS_Store
+node_modules
 .wrangler/
 .env
 .env.*
 .dev.vars
 .dev.vars.*
 *.log
+__pycache__/

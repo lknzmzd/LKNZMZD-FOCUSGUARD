@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "LKNZMZD FocusGuard",
+  "short_name": "FocusGuard",
+  "version": "1.1.0",
+  "minimum_chrome_version": "120",
+  "description": "Track active website time, block distractions on a schedule, run focus timers and export local productivity reports.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "idle",
+    "alarms",
+    "declarativeNetRequest"
+  ],
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "assets/16.png",
+    "32": "assets/32.png",
+    "48": "assets/48.png",
+    "128": "assets/128.png"
+  },
+  "action": {
+    "default_title": "FocusGuard",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/16.png",
+      "32": "assets/32.png",
+      "48": "assets/48.png",
+      "128": "assets/128.png"
+    }
+  },
+  "options_page": "index.html",
+  "background": {
+    "service_worker": "worker.mjs",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://focusguard.lknzmzd.com/*"
+      ],
+      "js": [
+        "website.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

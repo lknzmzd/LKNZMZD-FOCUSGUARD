@@ -1,0 +1,33 @@
+<div class="overline">LKNZMZD · FocusGuard 1.1</div>
+<h1>Cloudflare deployment</h1>
+<p>Publish the FocusGuard website from the existing GitHub repository. Cloudflare hosts the website, interactive demo and Chrome download. The extension keeps browsing records on the user’s computer.</p>
+<div class="buttons"><a class="button primary" href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Open Workers &amp; Pages</a><a class="button white" href="https://github.com/lknzmzd/LKNZMZD-FOCUSGUARD">Open repository</a></div>
+<h2>1. Connect the original repository</h2>
+<p>In Cloudflare, select <strong>Workers &amp; Pages → Create application → Import a repository</strong>. Select GitHub and authorize access to <strong>lknzmzd/LKNZMZD-FOCUSGUARD</strong>. Choose the Workers flow. If you have already claimed a temporary Worker, open that Worker and use <strong>Settings → Builds → Connect</strong> to link the original repository.</p>
+<table><thead><tr><th>Setting</th><th>Value</th></tr></thead><tbody>
+<tr><td>Worker name</td><td><code>lknzmzd-focusguard</code></td></tr>
+<tr><td>Production branch</td><td><code>main</code></td></tr>
+<tr><td>Root directory</td><td>Repository root</td></tr>
+<tr><td>Build command</td><td><code>npm run build</code></td></tr>
+<tr><td>Deploy command</td><td><code>npm run deploy</code></td></tr>
+<tr><td>Static assets</td><td><code>dist/site</code> in <code>wrangler.jsonc</code></td></tr>
+<tr><td>Build environment</td><td>Node 22 or later, npm and Python 3.9+</td></tr>
+</tbody></table>
+<p>Click <strong>Save and deploy</strong>. Copy the production HTTPS address from the deployment. Updates to <code>main</code> now trigger new builds. No application database, runtime API key or browser analytics are required.</p>
+<h2>2. Enable the website shortcuts</h2>
+<p>By default the extension recognizes <code>https://focusguard.lknzmzd.com</code>. This is a proposed custom domain. For a different production address, set the build variable <code>FOCUSGUARD_ORIGIN</code> to the exact HTTPS origin, without a path. For example, use the Worker’s actual <code>https://lknzmzd-focusguard.YOUR-SUBDOMAIN.workers.dev</code> address. Run a fresh production build, then install the Chrome ZIP from that deployment.</p>
+<p>The build includes only the named hosts in the extension. Preview branches and unrelated websites have no access. There are no wildcard domains. The buttons open specific screens on a real click. The site cannot retrieve reports or change settings. If the origin changes, rebuild and reload the extension before testing.</p>
+<h2>3. Add a custom domain if needed</h2>
+<p>In your Worker, open <strong>Settings → Domains &amp; Routes → Add → Custom Domain</strong>. Enter <code>focusguard.lknzmzd.com</code> if your account controls the zone. Check for an existing record first. Confirm the domain only if it is free and wait for HTTPS to become active. Then point the FocusGuard button on your main website at this address.</p>
+<h2>4. Verify the release</h2>
+<ol><li>Open the production URL on desktop Chrome. Start and pause the web timer. Open the demo and check the sample reports.</li>
+<li>Download the Chrome ZIP and extract it. Open <code>chrome://extensions</code>, turn on Developer mode, select Load unpacked and select the extracted folder.</li>
+<li>Refresh the production page. Confirm that the status reads <strong>Extension connected</strong>. Click each shortcut and check its destination.</li>
+<li>Start a short session from the extension. Check a blocklisted domain, then end the session outside scheduled hours. Verify that access returns.</li>
+<li>Make a small update on GitHub and confirm the new commit under Cloudflare deployments. To roll back, restore a working deployment and revert the unwanted commit on GitHub.</li></ol>
+<h2>Alternative setup with Cloudflare Pages</h2>
+<p>Choose Pages → Connect to Git, select the same repository and use the settings below. Use this alternative instead of creating a second Worker for the same domain.</p>
+<table><tr><th>Pages setting</th><th>Value</th></tr><tr><td>Framework</td><td>None</td></tr><tr><td>Branch</td><td><code>main</code></td></tr><tr><td>Build</td><td><code>npm run build</code></td></tr><tr><td>Output directory</td><td><code>dist/site</code></td></tr></table>
+<p>For a Pages project use <code>FOCUSGUARD_ORIGIN</code> with the permanent <code>pages.dev</code> origin. Pages Direct Upload also accepts the prebuilt Cloudflare ZIP. A Direct Upload project needs a separate Git-integrated project for automatic deployments. Avoid uploading the source or Chrome archive as a website.</p>
+<h2>Official documentation</h2>
+<p><a href="https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/">Workers and GitHub</a> · <a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/">Custom domains</a> · <a href="https://developers.cloudflare.com/pages/get-started/git-integration/">Pages and GitHub</a> · <a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Direct Upload</a></p>

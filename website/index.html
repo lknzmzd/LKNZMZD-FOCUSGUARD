@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="FocusGuard for Chrome tracks active website time, blocks distracting sites on a schedule and keeps your productivity reports on your device.">
+  <meta name="theme-color" content="#f6f5ff">
+  <meta name="focusguard-app" content="lknzmzd-v1">
+  <title>FocusGuard — A focus timer and website blocker for Chrome</title>
+  <link rel="icon" href="./assets/logo.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body class="home">
+  <header><div class="wrap bar">
+    <a class="brand" href="./" aria-label="FocusGuard home"><img width="40" height="40" src="./assets/logo.svg" alt=""><span>FocusGuard<small>LKNZMZD</small></span></a>
+    <nav id="nav"><a href="#tools">Tools</a><a href="#install">Installation</a><a href="#privacy">Privacy</a><a href="./guide/">Docs</a></nav>
+    <div class="links"><a class="git" href="https://github.com/lknzmzd/LKNZMZD-FOCUSGUARD" aria-label="FocusGuard on GitHub">%%github%%<span>GitHub</span></a>
+      <button class="button small primary" data-open="overview">Open dashboard %%arrowUp%%</button>
+      <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">%%menu%%</button>
+    </div>
+  </div></header>
+  <main>
+    <section class="hero" aria-label="FocusGuard for Chrome">
+      <canvas class="landscape" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="copy">
+          <div class="eyebrow">%%chrome%% Chrome extension <em></em> v1.1.0</div>
+          <h1>Take back<br>your <span>focus.</span></h1>
+          <p>See where your time goes, block distracting websites and protect your work hours in Chrome.</p>
+          <div class="buttons">
+            <a class="button primary" href="./downloads/LKNZMZD-FocusGuard-1.1.0-Chrome.zip" download>%%download%% Download for Chrome</a>
+            <a class="button white" href="./demo/">%%play%% Try the demo</a>
+          </div>
+          <div class="note">%%lock%% Local storage <em></em> No account required</div>
+        </div>
+        <section class="timer" aria-label="Standalone browser timer">
+          <div class="timer-title">%%timer%% Focus timer <button aria-label="Reset timer" id="reset" title="Reset timer">%%reset%%</button></div>
+          <div class="dial">
+            <svg viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="101"/><circle id="ring" cx="110" cy="110" r="101" pathLength="100" stroke-dasharray="100 100"/><circle class="ticks" cx="110" cy="110" r="87" pathLength="120" stroke-dasharray=".29 1.71"/></svg>
+            <div class="digits"><strong role="timer" id="clock">25:00</strong><span id="state" aria-live="polite">Ready to focus</span></div>
+          </div>
+          <div class="choices" aria-label="Choose session length"><button data-min="15" aria-pressed="false">15 min</button><button data-min="25" aria-pressed="true">25 min</button><button data-min="45" aria-pressed="false">45 min</button></div>
+          <button class="button primary" id="toggle">%%play%% Start focus</button>
+          <small>Web timer only · Blocking requires the extension</small>
+        </section>
+      </div>
+    </section>
+    <section class="wrap section" id="tools">
+      <div class="heading"><h2>Extension shortcuts</h2><button class="connection" id="connect"><b></b><span>Connect extension</span> %%arrowUp%%</button></div>
+      <div class="tools">
+        <button data-open="activity"><i>%%activity%%</i>%%arrowUp%%<strong>Website activity</strong><span>Check your active time by site.</span></button>
+        <button data-open="blocklist"><i>%%shield%%</i>%%arrowUp%%<strong>Blocklist</strong><span>Choose which sites to block.</span></button>
+        <button data-open="schedule"><i>%%calendar%%</i>%%arrowUp%%<strong>Work schedule</strong><span>Set recurring hours and days.</span></button>
+        <button data-open="reports"><i>%%reports%%</i>%%arrowUp%%<strong>Reports</strong><span>Review trends and export a CSV.</span></button>
+      </div>
+    </section>
+    <section class="wrap section" id="install">
+      <div class="setup">
+        <div><div class="overline">Desktop Chrome</div><h2>Get started in three steps</h2>
+          <p>This release installs from a ZIP file. Keep the extracted folder on your computer.</p>
+          <a class="button primary" href="./downloads/LKNZMZD-FocusGuard-1.1.0-Chrome.zip" download>%%download%% Download ZIP</a></div>
+        <ol>
+          <li><div><strong>Extract the download</strong><span>Open the ZIP and extract all files to a permanent folder.</span></div></li>
+          <li><div><strong>Load the extension</strong><span>Enter <button id="copy" title="Copy Chrome address">chrome://extensions %%copy%%</button> in Chrome. Enable Developer mode, select Load unpacked and choose the folder containing manifest.json.</span></div></li>
+          <li><div><strong>Refresh this page</strong><span>Pin the shield in Chrome. Use the shortcuts here to open your private dashboard.</span></div></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap section privacy" id="privacy">
+      <div><div class="overline">Privacy</div><h2>Your activity stays <br>on your device.</h2><a href="./privacy/" class="textlink">Read privacy details %%arrow%%</a></div>
+      <div class="questions">
+        <details open><summary>What does FocusGuard record?</summary><p>The extension saves hourly time totals by domain, timer activity and block counts in your Chrome profile for 30 days. It ignores incognito windows and discards URL paths and queries.</p></details>
+        <details><summary>Can this page read my reports?</summary><p>No. The shortcuts only open fixed extension screens when you click. Reports, browsing history and settings stay inside Chrome. The demo uses sample activity.</p></details>
+        <details><summary>Does the web timer block websites?</summary><p>The timer on this page is independent. For blocking, install the extension and start focus in the dashboard or enable a schedule. Review the initial blocklist first.</p></details>
+        <details><summary>How can I pause tracking or clear data?</summary><p>Choose Tracking on in the extension to pause timing. Open Settings and choose Clear history to remove reports. Your saved schedule and lists remain.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="./"><img width="30" height="30" src="./assets/logo.svg" alt="">FocusGuard</a><a href="https://lknzmzd.xyz/">LKNZMZD %%arrowUp%%</a><a href="./guide/">Cloudflare guide</a><a href="./privacy/">Privacy</a><a href="https://github.com/lknzmzd/LKNZMZD-FOCUSGUARD">GitHub %%arrowUp%%</a></div></footer>
+  <dialog id="prompt" aria-labelledby="modal-heading">
+    <button class="close" aria-label="Close dialog">%%close%%</button>
+    <img width="45" src="./assets/logo.svg" alt="">
+    <h2 id="modal-heading">Connect FocusGuard</h2>
+    <p id="message"></p>
+    <div class="buttons"><a href="#install" class="button primary" id="how">Installation steps</a><a class="button white" id="preview" href="./demo/">Try demo</a></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body></html>
