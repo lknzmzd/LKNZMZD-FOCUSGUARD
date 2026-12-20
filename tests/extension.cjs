@@ -49,5 +49,29 @@ const assert=require('node:assert/strict');
     const panel=await context.newPage();await panel.goto(root+'popup.html');
     await panel.waitForSelector('[data-action=resume]');
     console.log('PASS  Loaded extension, domain rules, existing tab, new navigation, resume state and unblock');
+
+    // Serve only the checked-in site build under its allowed test origin.
+    // Extension injection, trusted clicks, messaging and tab creation are native.
+    const host='https://focusguard.lknzmzd.com';
+    const web=await context.newPage();
+    await web.route('**/*',async route=>{
+      const url=new URL(route.request().url());
+      if(url.origin!==host)return route.abort();
+      const p=resolve('dist/site','.'+(url.pathname==='/'?'/index.html':url.pathname));
+      if(!p.startsWith(resolve('dist/site')+'/'))return route.abort();
+      return route.fulfill({path:p});
+    });
+    await web.goto(host+'/');
+    await web.waitForSelector('html[data-focusguard=ready]',{timeout:8000});
+    for(const screen of ['overview','activity','blocklist','schedule','reports']){
+      await web.bringToFront();
+      const opened=context.waitForEvent('page',{timeout:8000});
+      await web.click('button[data-open='+screen+']');
+      const target=await opened;
+      await target.waitForURL(root+'index.html#'+screen,{timeout:8000});
+      await target.waitForSelector('nav a[aria-current][href="#'+screen+'"]',{state:'attached'});
+      await target.close();
+    }
+    console.log('PASS  All five website shortcuts opened the correct extension views in Chromium');
   } finally {if(context) await context.close();server.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
