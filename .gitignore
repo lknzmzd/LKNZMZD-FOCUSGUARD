@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.zip
+test-results/
+.DS_Store
+.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.log
